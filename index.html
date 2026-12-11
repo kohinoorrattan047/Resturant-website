@@ -1,21 +1,201 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cafe Bliss – Home</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kohix Cafe | Premium Food & Coffee</title>
+    <meta name="description" content="Discover delicious food, refreshing drinks and unforgettable moments at Kohix Cafe.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
 <div class="wrap">
-<section class="hero"><h1>Burgers, Shakes & Good Vibes ☕</h1><p>Fresh fast food, cold drinks and thick shakes. Scan the QR at your table or order online.</p>
-<a class="btn" href="menu.html">View Menu</a> <a class="btn alt" href="order.html">Order Now</a> <a class="btn alt" href="contact.html">Book a Table</a></section>
-<h2>Categories</h2>
-<div class="grid">
-<a class="card" href="menu.html#Fast Food"><div class="em">🍔</div><b>Fast Food</b><span class="mu">Burgers, pizza, wraps, momos</span></a>
-<a class="card" href="menu.html#Drinks"><div class="em">🧋</div><b>Drinks</b><span class="mu">Coffee, tea, mojito</span></a>
-<a class="card" href="menu.html#Shakes"><div class="em">🥤</div><b>Shakes</b><span class="mu">Oreo, chocolate, mango</span></a>
-<a class="card" href="menu.html#Desserts"><div class="em">🍰</div><b>Desserts</b><span class="mu">Brownie, ice cream</span></a>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div style="color:#d5a64b;letter-spacing:4px;font-size:12px;font-weight:700;margin-bottom:18px;">
+            WELCOME TO KOHIX CAFE
+        </div>
+
+        <h1>
+            Taste The Art<br>
+            Of <span style="color:#d5a64b;">Fine Dining.</span>
+        </h1>
+
+        <p>
+            Extraordinary flavours, freshly prepared favourites
+            and moments worth remembering.
+        </p>
+
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <a href="menu.html" class="btn">Explore Our Menu ↗</a>
+            <a href="contact.html" class="btn alt">Book A Table</a>
+        </div>
+
+        <div style="margin-top:45px;color:#b7aa98;font-size:12px;letter-spacing:2px;">
+            FRESH INGREDIENTS · AMAZING FLAVOURS · GREAT MOMENTS
+        </div>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section style="text-align:center;padding:35px 0 10px;">
+
+        <div style="color:#d5a64b;font-size:12px;letter-spacing:3px;font-weight:700;">
+            THE KOHIX EXPERIENCE
+        </div>
+
+        <h2 style="font-size:34px;margin-top:10px;">
+            More Than Just A Cafe
+        </h2>
+
+        <p style="max-width:650px;margin:auto;color:#b7aa98;">
+            A place where great food meets great company.
+            From delicious bites to refreshing drinks,
+            every visit is made special.
+        </p>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section>
+
+        <h2>Explore Our Categories</h2>
+
+        <div class="grid">
+
+            <a class="card" href="menu.html#Fast Food">
+                <div class="em">🍔</div>
+                <b>Fast Food</b>
+                <span class="mu">Burgers, pizza, wraps & more</span>
+            </a>
+
+            <a class="card" href="menu.html#Drinks">
+                <div class="em">☕</div>
+                <b>Refreshing Drinks</b>
+                <span class="mu">Coffee, tea and cool drinks</span>
+            </a>
+
+            <a class="card" href="menu.html#Shakes">
+                <div class="em">🥤</div>
+                <b>Signature Shakes</b>
+                <span class="mu">Rich, creamy and delicious</span>
+            </a>
+
+            <a class="card" href="menu.html#Desserts">
+                <div class="em">🍰</div>
+                <b>Desserts</b>
+                <span class="mu">Sweet treats for every mood</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- POPULAR DISHES -->
+    <section>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <h2>Customer Favourites</h2>
+            <a href="menu.html" style="color:#d5a64b;font-size:14px;">
+                View Full Menu →
+            </a>
+        </div>
+
+        <div class="grid" id="pop"></div>
+
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section>
+
+        <h2>Why Choose Kohix?</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="em">✨</div>
+                <b>Quality Ingredients</b>
+                <span class="mu">Freshly prepared food with care.</span>
+            </div>
+
+            <div class="card">
+                <div class="em">⚡</div>
+                <b>Quick Service</b>
+                <span class="mu">Enjoy your favourites without the wait.</span>
+            </div>
+
+            <div class="card">
+                <div class="em">📱</div>
+                <b>Easy Ordering</b>
+                <span class="mu">Simple online ordering experience.</span>
+            </div>
+
+            <div class="card">
+                <div class="em">❤️</div>
+                <b>Made With Love</b>
+                <span class="mu">Good food and memorable moments.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="hero" style="padding:55px 20px;margin-top:45px;">
+
+        <div style="color:#d5a64b;letter-spacing:3px;font-size:12px;">
+            YOUR TABLE IS WAITING
+        </div>
+
+        <h2 style="font-size:36px;margin:12px 0;">
+            Make Every Moment Delicious.
+        </h2>
+
+        <p>
+            Visit us, explore our menu and enjoy something special today.
+        </p>
+
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <a href="order.html" class="btn">Order Now ↗</a>
+            <a href="contact.html" class="btn alt">Contact Us</a>
+        </div>
+
+    </section>
+
 </div>
-<h2>Popular</h2><div class="grid" id="pop"></div>
-<h2>Why Visit Us?</h2>
-<div class="grid"><div class="card">⚡ Fast service</div><div class="card">📱 QR menu at every table</div><div class="card">🚚 Pickup & Delivery</div><div class="card">🎉 Birthday / party bookings</div></div>
-</div>
+
+<!-- EXISTING JAVASCRIPT -->
 <script src="app.js"></script>
-<script>layout("index.html");
-function chg(id,d){addCart(id,d);draw()}
-function draw(){$("#pop").innerHTML=[1,6,14,21].map(i=>itemCard(MENU.find(m=>m.id==i))).join("")}
-draw();</script></body></html>
+
+<script>
+    layout("index.html");
+
+    function chg(id, d) {
+        addCart(id, d);
+        draw();
+    }
+
+    function draw() {
+        const popular = [1, 6, 14, 21];
+
+        const container = document.getElementById("pop");
+
+        container.innerHTML = popular
+            .map(id => itemCard(MENU.find(m => m.id === id)))
+            .join("");
+    }
+
+    draw();
+</script>
+
+</body>
+</html>
