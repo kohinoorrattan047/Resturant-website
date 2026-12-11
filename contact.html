@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cafe Bliss – Book a Table & Contact</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap"><h2>Book a Table</h2>
+<div class="two"><div class="card"><div class="form">
+<div><label>Name</label><input id="bn"></div><div><label>Phone</label><input id="bp" type="tel"></div>
+<div><label>Date</label><input id="bd" type="date"></div><div><label>Time</label><input id="bt" type="time"></div>
+<div><label>Guests</label><select id="bg"></select></div>
+<div><label>Occasion</label><select id="bo"><option>Regular</option><option>Birthday</option><option>Date</option><option>Friends Party</option><option>Family</option></select></div>
+<div class="full"><label>Seating preference</label><select id="bs"><option>Any</option><option>AC Hall</option><option>Outdoor</option><option>Corner Table</option></select></div>
+<div class="full"><label>Special request</label><textarea id="br" rows="2"></textarea></div>
+<div class="full"><p><button class="btn" onclick="book()" style="width:100%">Confirm Booking</button></p></div></div></div>
+<div class="card"><b>Contact</b><p>📍 <span id="a"></span><br>📞 <span id="p"></span><br>🕒 <span id="t"></span></p>
+<b>Your Bookings</b><div id="bk"></div>
+<p class="mu">Demo only: bookings are saved in this browser only.</p></div></div>
+<h2>FAQ</h2>
+<div class="card"><b>Is advance booking required?</b><br><span class="mu">Recommended for weekends and parties.</span></div><br>
+<div class="card"><b>How does the QR code at the table work?</b><br><span class="mu">Scan the QR at your table, the menu opens, and your order goes straight to the kitchen.</span></div></div>
+<script src="app.js"></script>
+<script>layout("contact.html");
+$("#a").textContent=CAFE.addr;$("#p").textContent=CAFE.phone;$("#t").textContent=CAFE.time;
+for(let i=1;i<=12;i++)$("#bg").innerHTML+=`<option>${i}</option>`;
+$("#bd").min=new Date().toISOString().slice(0,10);
+function show(){const b=load("bookings",[]);$("#bk").innerHTML=b.length?b.map(x=>`<div class="row"><span>${x.n} · ${x.g} guests<br><span class="mu">${x.d} ${x.t} · ${x.o} · ${x.s}</span></span><span class="st">Confirmed</span></div>`).join(""):'<div class="empty">No bookings yet</div>'}
+function book(){const x={n:$("#bn").value.trim(),p:$("#bp").value.trim(),d:$("#bd").value,t:$("#bt").value,g:$("#bg").value,o:$("#bo").value,s:$("#bs").value,r:$("#br").value};
+ if(!x.n||!x.p||!x.d||!x.t)return toast("Please enter name, phone, date and time");
+ const b=load("bookings",[]);b.push(x);save("bookings",b);show();toast("Table booked ✅")}
+show();</script></body></html>

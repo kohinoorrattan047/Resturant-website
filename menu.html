@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cafe Bliss – Menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap"><h2>Menu</h2>
+<div class="bar"><input id="q" placeholder="Search (burger, shake...)">
+<select id="vf"><option value="all">Veg + Non-veg</option><option value="1">Veg only</option><option value="0">Non-veg only</option></select>
+<select id="so"><option value="d">Default</option><option value="l">Price: Low to High</option><option value="h">Price: High to Low</option></select></div>
+<div class="bar" id="cats"></div>
+<div class="grid" id="list"></div>
+<p style="text-align:center"><a class="btn" href="order.html">View Cart / Order Now</a></p></div>
+<script src="app.js"></script>
+<script>layout("menu.html");
+const CATS=["All","Fast Food","Drinks","Shakes","Desserts"];
+let cat=decodeURIComponent(location.hash.slice(1));if(!CATS.includes(cat))cat="All";
+function chg(id,d){addCart(id,d);draw()}
+function draw(){
+  $("#cats").innerHTML=CATS.map(c=>`<button class="chip ${c==cat?"on":""}" onclick="cat='${c}';draw()">${c}</button>`).join("");
+  const q=$("#q").value.toLowerCase(),vf=$("#vf").value,so=$("#so").value;
+  let r=MENU.filter(m=>(cat=="All"||m.c==cat)&&m.n.toLowerCase().includes(q)&&(vf=="all"||m.v==vf));
+  if(so=="l")r.sort((a,b)=>a.p-b.p);if(so=="h")r.sort((a,b)=>b.p-a.p);
+  $("#list").innerHTML=r.length?r.map(itemCard).join(""):'<div class="empty">No items found 🙁</div>';
+}
+["q","vf","so"].forEach(i=>$("#"+i).addEventListener("input",draw));draw();</script></body></html>

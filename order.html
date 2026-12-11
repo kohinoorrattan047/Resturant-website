@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cafe Bliss – Order</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap"><h2>Order</h2>
+<div class="bar"><button class="chip on" id="t1" onclick="tab(1)">Cart & Checkout</button><button class="chip" id="t2" onclick="tab(2)">Kitchen Screen (Staff)</button></div>
+<div id="v1" class="two">
+ <div class="card"><b>Your Cart</b><div id="cart"></div></div>
+ <div class="card"><b>Order Details</b>
+  <label>Order type</label><select id="type" onchange="typeChg()"><option value="Dine-in">Dine-in (Table)</option><option value="Pickup">Pickup</option><option value="Delivery">Home Delivery</option></select>
+  <div id="tbox"><label>Table number</label><select id="table"></select></div>
+  <label>Name</label><input id="name"><label>Phone</label><input id="phone" type="tel">
+  <div id="abox" style="display:none"><label>Address</label><textarea id="addr" rows="2"></textarea></div>
+  <label>Note (e.g. less spicy)</label><input id="note">
+  <label>Payment</label><select id="pay"><option>Pay at counter</option><option>UPI (demo)</option><option>Cash on Delivery</option></select>
+  <p><button class="btn" onclick="place()" style="width:100%">Place Order</button></p>
+  <p class="mu">Demo only: real payment (Razorpay/UPI) will be added later.</p></div>
+</div>
+<div id="v2" style="display:none"><div id="orders"></div></div>
+</div>
+<script src="app.js"></script>
+<script>layout("order.html");
+const T=$("#table");for(let i=1;i<=15;i++)T.innerHTML+=`<option>${i}</option>`;
+const tq=new URLSearchParams(location.search).get("table");if(tq&&tq>=1&&tq<=15)T.value=tq;
+function typeChg(){const t=$("#type").value;$("#tbox").style.display=t=="Dine-in"?"block":"none";$("#abox").style.display=t=="Delivery"?"block":"none"}
+const PIN="1234";
+function staffOK(){
+ try{if(sessionStorage.getItem("staff")=="1")return true}catch(e){}
+ const p=prompt("Enter staff PIN");
+ if(p!==PIN){toast("Wrong Pin");return false}
+ try{sessionStorage.setItem("staff","1")}catch(e){}
+ return true}
+function tab(n){
+ if(n==2&&!staffOK())return;
+ $("#v1").style.display=n==1?"grid":"none";$("#v2").style.display=n==2?"block":"none";$("#t1").classList.toggle("on",n==1);$("#t2").classList.toggle("on",n==2);if(n==2)kitchen()}
+function chg(id,d){addCart(id,d);drawCart()}
+function drawCart(){const c=getCart(),e=Object.entries(c);
+ $("#cart").innerHTML=e.length?e.map(([id,q])=>{const m=MENU.find(x=>x.id==id);return `<div class="row"><span>${m.e} ${m.n}</span><span class="qty"><button onclick="chg(${id},-1)">−</button><b>${q}</b><button onclick="chg(${id},1)">+</button> ₹${m.p*q}</span></div>`}).join("")+`<div class="row"><b>Total</b><b>₹${cartTotal()}</b></div>`:'<div class="empty">Your cart is empty. <a href="menu.html" style="color:var(--ac)">View menu</a></div>'}
+function place(){
+ if(!cartCount())return toast("Please add items first");
+ const type=$("#type").value,name=$("#name").value.trim(),phone=$("#phone").value.trim();
+ if(type!="Dine-in"&&(!name||!phone))return toast("Please enter name and phone");
+ if(type=="Delivery"&&!$("#addr").value.trim())return toast("Please enter address");
+ const o=load("orders",[]),id=o.reduce((m,x)=>Math.max(m,x.id),0)+1;
+ o.push({id,type,table:type=="Dine-in"?$("#table").value:"",name,phone,addr:$("#addr").value,note:$("#note").value,pay:$("#pay").value,s:"New",tot:cartTotal(),time:new Date().toLocaleTimeString(),i:Object.entries(getCart()).map(([k,q])=>({n:MENU.find(m=>m.id==k).n,q}))});
+ save("orders",o);save("cart",{});navBadge();drawCart();toast("Order #"+id+" placed ✅");tab(1)}
+function kitchen(){const o=load("orders",[]).filter(x=>x.s!="Done").reverse();
+ $("#orders").innerHTML=o.length?o.map(x=>`<div class="card" style="margin-bottom:10px"><div class="row" style="border:0"><b>#${x.id} · ${x.type}${x.table?" · Table "+x.table:""}</b><span class="st ${x.s}">${x.s}</span></div>${x.i.map(i=>`<div>${i.q} × ${i.n}</div>`).join("")}<div class="mu">₹${x.tot} · ${x.pay} · ${x.time}${x.name?" · "+x.name+" "+x.phone:""}${x.addr?"<br>📍 "+x.addr:""}${x.note?"<br>📝 "+x.note:""}</div><p><button class="btn sm" onclick="next(${x.id})">${{New:"Start preparing",Preparing:"Mark ready",Ready:"Served / Delivered"}[x.s]}</button></p></div>`).join(""):'<div class="empty">No orders yet 👨‍🍳</div>'}
+function next(id){const o=load("orders",[]),x=o.find(a=>a.id==id);x.s={New:"Preparing",Preparing:"Ready",Ready:"Done"}[x.s];save("orders",o);kitchen()}
+drawCart();typeChg();</script></body></html>

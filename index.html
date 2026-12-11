@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cafe Bliss – Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap">
+<section class="hero"><h1>Burgers, Shakes & Good Vibes ☕</h1><p>Fresh fast food, cold drinks and thick shakes. Scan the QR at your table or order online.</p>
+<a class="btn" href="menu.html">View Menu</a> <a class="btn alt" href="order.html">Order Now</a> <a class="btn alt" href="contact.html">Book a Table</a></section>
+<h2>Categories</h2>
+<div class="grid">
+<a class="card" href="menu.html#Fast Food"><div class="em">🍔</div><b>Fast Food</b><span class="mu">Burgers, pizza, wraps, momos</span></a>
+<a class="card" href="menu.html#Drinks"><div class="em">🧋</div><b>Drinks</b><span class="mu">Coffee, tea, mojito</span></a>
+<a class="card" href="menu.html#Shakes"><div class="em">🥤</div><b>Shakes</b><span class="mu">Oreo, chocolate, mango</span></a>
+<a class="card" href="menu.html#Desserts"><div class="em">🍰</div><b>Desserts</b><span class="mu">Brownie, ice cream</span></a>
+</div>
+<h2>Popular</h2><div class="grid" id="pop"></div>
+<h2>Why Visit Us?</h2>
+<div class="grid"><div class="card">⚡ Fast service</div><div class="card">📱 QR menu at every table</div><div class="card">🚚 Pickup & Delivery</div><div class="card">🎉 Birthday / party bookings</div></div>
+</div>
+<script src="app.js"></script>
+<script>layout("index.html");
+function chg(id,d){addCart(id,d);draw()}
+function draw(){$("#pop").innerHTML=[1,6,14,21].map(i=>itemCard(MENU.find(m=>m.id==i))).join("")}
+draw();</script></body></html>
