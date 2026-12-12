@@ -1,22 +1,107 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cafe Bliss – Menu</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
-<div class="wrap"><h2>Menu</h2>
-<div class="bar"><input id="q" placeholder="Search (burger, shake...)">
-<select id="vf"><option value="all">Veg + Non-veg</option><option value="1">Veg only</option><option value="0">Non-veg only</option></select>
-<select id="so"><option value="d">Default</option><option value="l">Price: Low to High</option><option value="h">Price: High to Low</option></select></div>
-<div class="bar" id="cats"></div>
-<div class="grid" id="list"></div>
-<p style="text-align:center"><a class="btn" href="order.html">View Cart / Order Now</a></p></div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our Menu | Kohix Cafe</title>
+    <meta name="description" content="Explore the food, drinks, shakes and desserts at Kohix Cafe.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="wrap menu-page">
+
+    <section class="menu-hero">
+        <div class="eyebrow">FRESHLY MADE AT KOHIX</div>
+        <h1>Our <span>Menu.</span></h1>
+        <p>Find your favourites, discover something new and enjoy every bite.</p>
+        <a href="order.html" class="btn">View Your Cart ↗</a>
+    </section>
+
+    <section class="menu-controls">
+        <div class="eyebrow">FIND YOUR FAVOURITE</div>
+        <h2>Explore The Good Stuff</h2>
+
+        <div class="bar menu-filters">
+            <input id="q" type="search" placeholder="Search burgers, shakes, pizza...">
+            <select id="vf">
+                <option value="all">Veg + Non-veg</option>
+                <option value="1">Veg only</option>
+                <option value="0">Non-veg only</option>
+            </select>
+            <select id="so">
+                <option value="d">Default</option>
+                <option value="l">Price: Low to High</option>
+                <option value="h">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="bar menu-categories" id="cats"></div>
+    </section>
+
+    <section class="menu-results">
+        <div class="menu-results-heading">
+            <h2>Made To Be Enjoyed</h2>
+            <span class="mu">Choose your favourites below</span>
+        </div>
+
+        <div class="grid" id="list"></div>
+
+        <div class="menu-bottom">
+            <p>Found something you love?</p>
+            <a class="btn" href="order.html">View Cart / Order Now ↗</a>
+        </div>
+    </section>
+
+</div>
+
 <script src="app.js"></script>
-<script>layout("menu.html");
-const CATS=["All","Fast Food","Drinks","Shakes","Desserts"];
-let cat=decodeURIComponent(location.hash.slice(1));if(!CATS.includes(cat))cat="All";
-function chg(id,d){addCart(id,d);draw()}
-function draw(){
-  $("#cats").innerHTML=CATS.map(c=>`<button class="chip ${c==cat?"on":""}" onclick="cat='${c}';draw()">${c}</button>`).join("");
-  const q=$("#q").value.toLowerCase(),vf=$("#vf").value,so=$("#so").value;
-  let r=MENU.filter(m=>(cat=="All"||m.c==cat)&&m.n.toLowerCase().includes(q)&&(vf=="all"||m.v==vf));
-  if(so=="l")r.sort((a,b)=>a.p-b.p);if(so=="h")r.sort((a,b)=>b.p-a.p);
-  $("#list").innerHTML=r.length?r.map(itemCard).join(""):'<div class="empty">No items found 🙁</div>';
-}
-["q","vf","so"].forEach(i=>$("#"+i).addEventListener("input",draw));draw();</script></body></html>
+<script>
+    layout("menu.html");
+
+    const CATS = ["All", "Fast Food", "Drinks", "Shakes", "Desserts"];
+
+    let cat = decodeURIComponent(location.hash.slice(1));
+    if (!CATS.includes(cat)) cat = "All";
+
+    function chg(id, d) {
+        addCart(id, d);
+        draw();
+    }
+
+    function draw() {
+        document.getElementById("cats").innerHTML = CATS.map(c =>
+            `<button class="chip ${c === cat ? "on" : ""}" onclick="cat='${c}';draw()">${c}</button>`
+        ).join("");
+
+        const q = document.getElementById("q").value.toLowerCase();
+        const vf = document.getElementById("vf").value;
+        const so = document.getElementById("so").value;
+
+        let results = MENU.filter(m =>
+            (cat === "All" || m.c === cat) &&
+            m.n.toLowerCase().includes(q) &&
+            (vf === "all" || String(m.v) === vf)
+        );
+
+        if (so === "l") results.sort((a, b) => a.p - b.p);
+        if (so === "h") results.sort((a, b) => b.p - a.p);
+
+        document.getElementById("list").innerHTML = results.length
+            ? results.map(itemCard).join("")
+            : '<div class="empty">No items found. Try another search.</div>';
+    }
+
+    ["q", "vf", "so"].forEach(id =>
+        document.getElementById(id).addEventListener("input", draw)
+    );
+
+    draw();
+</script>
+
+</body>
+</html>
