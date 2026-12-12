@@ -500,3 +500,408 @@ footer {
     }
       }
   
+/* =========================================
+   KOHIX CAFE - PREMIUM VISUAL UPGRADE
+========================================= */
+
+.hero-photo {
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 75px 7%;
+    background:
+        linear-gradient(90deg, rgba(10,8,6,.96) 0%, rgba(10,8,6,.82) 48%, rgba(10,8,6,.25) 100%),
+        url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat;
+}
+
+.hero-photo:before {
+    content: none;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-photo h1 {
+    margin: 12px 0 20px;
+    font-size: clamp(44px, 7vw, 76px);
+}
+
+.hero-photo h1 span {
+    color: var(--gold-light);
+}
+
+.hero-photo p {
+    margin: 0 0 28px;
+    max-width: 520px;
+    font-size: 17px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-note {
+    margin-top: 42px;
+    color: #d0c2ae;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.intro-section {
+    max-width: 720px;
+    margin: 75px auto 55px;
+    text-align: center;
+}
+
+.intro-section h2,
+.features-section h2 {
+    margin: 12px 0;
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.intro-section p {
+    color: var(--muted);
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 55px 0 20px;
+}
+
+.section-heading h2 {
+    margin: 7px 0 0;
+}
+
+.text-link {
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.category-card {
+    position: relative;
+    min-height: 280px;
+    overflow: hidden;
+    display: flex;
+    align-items: end;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: #211d17;
+    isolation: isolate;
+}
+
+.category-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-position: center;
+    background-size: cover;
+    transition: transform .5s ease;
+}
+
+.category-card:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, transparent 10%, rgba(8,7,5,.9) 100%);
+}
+
+.category-card:hover .category-image {
+    transform: scale(1.08);
+}
+
+.category-burger .category-image {
+    background-image: url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80");
+}
+
+.category-drinks .category-image {
+    background-image: url("https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80");
+}
+
+.category-shakes .category-image {
+    background-image: url("https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80");
+}
+
+.category-desserts .category-image {
+    background-image: url("https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80");
+}
+
+.category-copy {
+    padding: 19px;
+}
+
+.category-copy span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.category-copy b {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.category-copy small {
+    display: block;
+    margin-top: 4px;
+    color: #ded3c4;
+    font-size: 12px;
+}
+
+.popular-section {
+    margin-top: 65px;
+}
+
+.popular-section .card {
+    min-height: 175px;
+}
+
+.features-section {
+    margin-top: 75px;
+    text-align: center;
+}
+
+.features-section .grid {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.feature-card {
+    padding: 25px;
+}
+
+.feature-icon {
+    margin-bottom: 12px;
+    color: var(--gold-light);
+    font-size: 30px;
+}
+
+.closing-hero {
+    margin: 75px 0 20px;
+    padding: 65px 20px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(213,166,75,.18), transparent 65%),
+        #1b1711;
+    text-align: center;
+}
+
+.closing-hero h2 {
+    margin: 15px 0;
+    font-size: clamp(34px, 5vw, 52px);
+}
+
+.closing-hero p {
+    margin: 0 auto 25px;
+    color: var(--muted);
+}
+
+/* PREMIUM MENU PAGE */
+
+.menu-hero {
+    margin-top: 22px;
+    padding: 65px 35px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background:
+        linear-gradient(90deg, rgba(12,10,7,.94), rgba(12,10,7,.65)),
+        url("https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1500&q=85") center/cover;
+}
+
+.menu-hero h1 {
+    margin: 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 7vw, 70px);
+}
+
+.menu-hero h1 span {
+    color: var(--gold-light);
+}
+
+.menu-hero p {
+    max-width: 520px;
+    margin-bottom: 25px;
+    color: #d0c2ae;
+}
+
+.menu-controls {
+    margin-top: 55px;
+}
+
+.menu-controls h2 {
+    margin-top: 8px;
+}
+
+.menu-filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 190px 210px;
+    gap: 12px;
+}
+
+.menu-filters input,
+.menu-filters select {
+    width: 100%;
+    min-width: 0;
+}
+
+.menu-categories {
+    gap: 10px;
+    margin: 18px 0 28px;
+}
+
+.menu-results-heading {
+    margin: 35px 0 20px;
+}
+
+.menu-results-heading h2 {
+    margin-bottom: 3px;
+}
+
+.menu-bottom {
+    margin: 40px 0 15px;
+    padding: 30px 15px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.menu-bottom p {
+    color: var(--muted);
+}
+
+/* PRODUCT CARD FINISH */
+.menu-results .card {
+    min-width: 0;
+    padding: 19px;
+}
+
+.menu-results .card .em {
+    display: grid;
+    min-height: 95px;
+    place-items: center;
+    margin: -19px -19px 15px;
+    border-radius: 15px 15px 0 0;
+    background: linear-gradient(135deg, #332719, #19150f);
+    font-size: 43px;
+}
+
+.menu-results .card .row {
+    margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+    .hero-photo {
+        min-height: 470px;
+        padding: 65px 25px;
+        background-position: 58% center;
+    }
+
+    .hero-photo h1 {
+        font-size: 46px;
+    }
+
+    .hero-note {
+        font-size: 9px;
+        line-height: 1.8;
+    }
+
+    .intro-section {
+        margin: 55px auto 40px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .category-card {
+        min-height: 235px;
+    }
+
+    .section-heading {
+        align-items: start;
+    }
+
+    .menu-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .menu-filters input {
+        grid-column: 1 / -1;
+    }
+
+    .menu-hero {
+        padding: 55px 23px;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-photo {
+        min-height: 430px;
+        padding: 50px 18px;
+    }
+
+    .hero-photo h1 {
+        font-size: 39px;
+    }
+
+    .hero-photo p {
+        font-size: 14px;
+    }
+
+    .category-card {
+        min-height: 205px;
+    }
+
+    .category-copy {
+        padding: 13px;
+    }
+
+    .category-copy b {
+        font-size: 18px;
+    }
+
+    .category-copy small {
+        font-size: 11px;
+    }
+
+    .menu-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-filters input {
+        grid-column: auto;
+    }
+
+    .section-heading {
+        flex-direction: column;
+    }
+
+    .closing-hero {
+        padding: 48px 15px;
+    }
+}
