@@ -43,27 +43,46 @@ function layout(page){
   navBadge();
 }
 const MENU_IMAGES = {
-    "Fast Food": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
-    "Drinks": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85",
-    "Shakes": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85",
-    "Desserts": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85"
+    1: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+    2: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85",
+    3: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=85",
+    4: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
+    5: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=85",
+    6: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85",
+    7: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85",
+    8: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85",
+    9: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=85",
+    10: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85",
+    11: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85",
+    12: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",
+    13: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
+    14: "https://images.unsplash.com/photo-1509042239860-a550ce710b93?auto=format&fit=crop&w=900&q=85",
+    15: "https://images.unsplash.com/photo-1544787219-7f47a4c0a3f0?auto=format&fit=crop&w=900&q=85",
+    16: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd47?auto=format&fit=crop&w=900&q=85",
+    17: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85",
+    18: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
+    19: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85",
+    20: "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=85",
+    21: "https://images.unsplash.com/photo-1579954115567-dff2eeb6fdeb?auto=format&fit=crop&w=900&q=85",
+    22: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=900&q=85",
+    23: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=85",
+    24: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
+    25: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85",
+    26: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"
 };
 
 function itemCard(m) {
     const q = getCart()[m.id] || 0;
-    const image = MENU_IMAGES[m.c] || "";
+    const image = MENU_IMAGES[m.id];
 
     return `
         <div class="card menu-item-card">
-
-            <div class="menu-food-image"
-                 style="background-image:url('${image}')">
-                <span class="food-emoji">${m.e}</span>
+            <div class="menu-food-image">
+                <img src="${image}" alt="${m.n}" loading="lazy">
                 <span class="food-category">${m.c}</span>
             </div>
 
             <div class="menu-item-info">
-
                 <b class="menu-item-name">
                     <span class="${m.v ? "veg" : "nv"}"></span>
                     ${m.n}
@@ -73,7 +92,6 @@ function itemCard(m) {
 
                 <div class="row menu-item-bottom"
                      style="border:0;padding-bottom:0">
-
                     <b class="menu-item-price">₹${m.p}</b>
 
                     ${
@@ -88,7 +106,6 @@ function itemCard(m) {
                                Add +
                            </button>`
                     }
-
                 </div>
             </div>
         </div>
