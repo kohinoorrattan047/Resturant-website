@@ -42,7 +42,55 @@ function layout(page){
   document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap">${CAFE.name} · ${CAFE.addr} · ${CAFE.phone}<br>Open: ${CAFE.time}</div></footer>`);
   navBadge();
 }
-function itemCard(m){
-  const q=getCart()[m.id]||0;
-  return `<div class="card"><div class="em">${m.e}</div><b><span class="${m.v?"veg":"nv"}"></span>${m.n}</b><div class="mu">${m.c}</div><div class="row" style="border:0;padding-bottom:0"><b>₹${m.p}</b>${q?`<span class="qty"><button onclick="chg(${m.id},-1)">−</button><b>${q}</b><button onclick="chg(${m.id},1)">+</button></span>`:`<button class="btn sm" onclick="chg(${m.id},1)">Add</button>`}</div></div>`;
+const MENU_IMAGES = {
+    "Fast Food": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+    "Drinks": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85",
+    "Shakes": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85",
+    "Desserts": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85"
+};
+
+function itemCard(m) {
+    const q = getCart()[m.id] || 0;
+    const image = MENU_IMAGES[m.c] || "";
+
+    return `
+        <div class="card menu-item-card">
+
+            <div class="menu-food-image"
+                 style="background-image:url('${image}')">
+                <span class="food-emoji">${m.e}</span>
+                <span class="food-category">${m.c}</span>
+            </div>
+
+            <div class="menu-item-info">
+
+                <b class="menu-item-name">
+                    <span class="${m.v ? "veg" : "nv"}"></span>
+                    ${m.n}
+                </b>
+
+                <div class="mu">${m.c}</div>
+
+                <div class="row menu-item-bottom"
+                     style="border:0;padding-bottom:0">
+
+                    <b class="menu-item-price">₹${m.p}</b>
+
+                    ${
+                        q
+                        ? `<span class="qty">
+                              <button onclick="chg(${m.id},-1)">−</button>
+                              <b>${q}</b>
+                              <button onclick="chg(${m.id},1)">+</button>
+                           </span>`
+                        : `<button class="btn sm"
+                                   onclick="chg(${m.id},1)">
+                               Add +
+                           </button>`
+                    }
+
+                </div>
+            </div>
+        </div>
+    `;
 }
