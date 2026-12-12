@@ -1319,3 +1319,51 @@ button:focus-visible {
         max-height: 145px;
     }
 }
+.menu-item-card {
+  padding: 0 !important;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.menu-food-image {
+  height: 175px;
+  position: relative;
+  overflow: hidden;
+  background: #292016;
+}
+
+.menu-food-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-food-image.image-fallback::before {
+  content: "☕";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+}
+
+.menu-item-info {
+  padding: 17px;
+}
+
+.food-category {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  color: #f0ca78;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+@media(max-width:700px) {
+  .menu-food-image {
+    height: 155px;
+  }
+}
