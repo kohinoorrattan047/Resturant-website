@@ -71,43 +71,71 @@ const MENU_IMAGES = {
     26: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"
 };
 
+const FOOD_PHOTOS = {
+  1: "veg-burger.jpg",
+  2: "cheese-burger.jpg",
+  3: "chicken-burger.jpg",
+  4: "french-fries.jpg",
+  5: "peri-peri-fries.jpg",
+  6: "cheese-pizza.jpg",
+  7: "paneer-pizza.jpg",
+  8: "grilled-sandwich.jpg",
+  9: "veg-wrap.jpg",
+  10: "chicken-wrap.jpg",
+  11: "veg-momos.jpg",
+  12: "white-sauce-pasta.jpg",
+  13: "hot-coffee.jpg",
+  14: "cold-coffee.jpg",
+  15: "masala-chai.jpg",
+  16: "lemon-iced-tea.jpg",
+  17: "fresh-lime-soda.jpg",
+  18: "virgin-mojito.jpg",
+  19: "chocolate-shake.jpg",
+  20: "strawberry-shake.jpg",
+  21: "oreo-shake.jpg",
+  22: "mango-shake.jpg",
+  23: "banana-shake.jpg",
+  24: "kitkat-shake.jpg",
+  25: "brownie-icecream.jpg",
+  26: "vanilla-icecream.jpg"
+};
+
 function itemCard(m) {
-    const q = getCart()[m.id] || 0;
-    const image = MENU_IMAGES[m.id];
+  const q = getCart()[m.id] || 0;
+  const photo = FOOD_PHOTOS[m.id];
 
-    return `
-        <div class="card menu-item-card">
-            <div class="menu-food-image">
-                <img src="${image}" alt="${m.n}" loading="lazy">
-                <span class="food-category">${m.c}</span>
-            </div>
+  return `
+    <div class="card menu-item-card">
+      <div class="menu-food-image">
+        <img
+          src="images/${photo}"
+          alt="${m.n}"
+          loading="lazy"
+          onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')"
+        >
+        <span class="food-category">${m.c}</span>
+      </div>
 
-            <div class="menu-item-info">
-                <b class="menu-item-name">
-                    <span class="${m.v ? "veg" : "nv"}"></span>
-                    ${m.n}
-                </b>
+      <div class="menu-item-info">
+        <b class="menu-item-name">
+          <span class="${m.v ? "veg" : "nv"}"></span>
+          ${m.n}
+        </b>
+        <div class="mu">${m.c}</div>
 
-                <div class="mu">${m.c}</div>
-
-                <div class="row menu-item-bottom"
-                     style="border:0;padding-bottom:0">
-                    <b class="menu-item-price">₹${m.p}</b>
-
-                    ${
-                        q
-                        ? `<span class="qty">
-                              <button onclick="chg(${m.id},-1)">−</button>
-                              <b>${q}</b>
-                              <button onclick="chg(${m.id},1)">+</button>
-                           </span>`
-                        : `<button class="btn sm"
-                                   onclick="chg(${m.id},1)">
-                               Add +
-                           </button>`
-                    }
-                </div>
-            </div>
+        <div class="row menu-item-bottom" style="border:0;padding-bottom:0">
+          <b class="menu-item-price">₹${m.p}</b>
+          ${
+            q
+            ? `<span class="qty">
+                <button onclick="chg(${m.id},-1)">−</button>
+                <b>${q}</b>
+                <button onclick="chg(${m.id},1)">+</button>
+              </span>`
+            : `<button class="btn sm" onclick="chg(${m.id},1)">Add +</button>`
+          }
         </div>
-    `;
+      </div>
+    </div>
+  `;
 }
