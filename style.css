@@ -1271,3 +1271,51 @@ button:focus-visible {
         font-size: 18px;
     }
 }
+/* =====================================
+   KOHIX - FOOD IMAGE SIZE CORRECTION
+===================================== */
+
+/* Keep every food image inside its card */
+.menu-item-card .menu-food-image {
+    position: relative;
+    width: 100%;
+    height: 175px !important;
+    min-height: 175px;
+    max-height: 175px;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+    background: #211d17;
+}
+
+/* Control actual image dimensions */
+.menu-item-card .menu-food-image img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Keep image overlay within its area */
+.menu-item-card .menu-food-image::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Consistent card dimensions */
+.menu-item-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Mobile image sizing */
+@media (max-width: 700px) {
+    .menu-item-card .menu-food-image {
+        height: 145px !important;
+        min-height: 145px;
+        max-height: 145px;
+    }
+}
