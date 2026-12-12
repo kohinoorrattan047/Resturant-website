@@ -955,3 +955,101 @@ select option {
 select option:disabled {
     color: #999;
 }
+/* ==========================================
+   KOHIX RESTAURANT - PREMIUM OPTION SYSTEM
+========================================== */
+
+/* All selection chips and category options */
+.chip,
+.bar button,
+.menu-categories button,
+.menu-categories .chip,
+button.option,
+.option-btn,
+.table-option,
+.table-btn,
+.veg-option,
+.nonveg-option {
+    position: relative;
+    overflow: hidden;
+    min-height: 42px;
+    padding: 10px 19px;
+
+    background: linear-gradient(145deg, #29251f, #191713) !important;
+    color: #e9dfcf !important;
+
+    border: 1px solid rgba(213,166,75,.28) !important;
+    border-radius: 12px !important;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .3px;
+
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+/* Hover and touch */
+.chip:hover,
+.bar button:hover,
+.menu-categories button:hover,
+.option-btn:hover,
+.table-option:hover,
+.table-btn:hover,
+.veg-option:hover,
+.nonveg-option:hover {
+    background: linear-gradient(145deg, #3b3020, #262017) !important;
+    border-color: var(--gold) !important;
+    color: var(--gold-light) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(213,166,75,.12);
+}
+
+/* Selected options */
+.chip.on,
+.chip.active,
+button.active,
+button.selected,
+.option-btn.active,
+.table-option.active,
+.table-btn.active,
+.veg-option.active,
+.nonveg-option.active {
+    background: linear-gradient(135deg, #f0ca78, #c9973e) !important;
+    color: #17120a !important;
+    border-color: #f0ca78 !important;
+    box-shadow: 0 4px 16px rgba(213,166,75,.2);
+    font-weight: 700;
+}
+
+/* Click feedback */
+.chip:active,
+.bar button:active,
+.menu-categories button:active,
+.option-btn:active,
+.table-option:active,
+.table-btn:active {
+    transform: scale(.96);
+}
+
+/* Keyboard focus */
+.chip:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+/* Mobile option spacing */
+@media (max-width: 700px) {
+    .chip,
+    .bar button,
+    .menu-categories button,
+    .option-btn,
+    .table-option,
+    .table-btn {
+        min-height: 40px;
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+}
