@@ -1393,3 +1393,42 @@ button:focus-visible {
         max-height: 190px !important;
     }
 }
+
+/* KOHIX - PREMIUM FOOD IMAGE SIDES */
+
+.menu-food-image {
+    position: relative;
+    height: 190px !important;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #302316, #17120d) !important;
+}
+
+.menu-food-image img {
+    position: relative;
+    z-index: 1;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    filter: drop-shadow(0 5px 12px rgba(0,0,0,.25));
+}
+
+.menu-food-image::after {
+    z-index: 2;
+    background: linear-gradient(
+        180deg,
+        transparent 55%,
+        rgba(0,0,0,.48) 100%
+    ) !important;
+    pointer-events: none;
+}
+
+@media(max-width:700px) {
+    .menu-food-image {
+        height: 190px !important;
+    }
+}
+
