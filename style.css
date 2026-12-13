@@ -1367,3 +1367,29 @@ button:focus-visible {
     height: 155px;
   }
 }
+/* KOHIX - SHOW COMPLETE FOOD PHOTOS */
+
+.menu-food-image {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    background: #211d17;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-food-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+@media (max-width: 700px) {
+    .menu-food-image {
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+    }
+}
